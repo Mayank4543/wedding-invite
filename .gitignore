@@ -1,0 +1,6 @@
+node_modules
+.next
+_old-static
+.vercel
+next-env.d.ts
+*.tsbuildinfo
