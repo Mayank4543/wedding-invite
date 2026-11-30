@@ -26,7 +26,9 @@ export const metadata: Metadata = {
     title: `${wedding.bride} weds ${wedding.groom}`,
     description: 'With the blessings of our families, we invite you to celebrate with us.',
     type: 'website',
+    images: [wedding.photos.couple || wedding.photos.blessing].filter(Boolean),
   },
+  ...(wedding.siteUrl ? { metadataBase: new URL(wedding.siteUrl) } : {}),
 };
 
 export const viewport: Viewport = {

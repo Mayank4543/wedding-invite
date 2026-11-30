@@ -104,7 +104,20 @@ export default function Details({ w, muted, hasAudio, onToggleSound, onReplay }:
   );
 
   const share = () => {
-    const text = `${w.brideFamily} & ${w.groomFamily} families invite you to the wedding of ${w.brideFull} and ${w.groomFull}${w.dateText ? ` on ${w.dateText}` : ''}.\n\nOpen the invitation: ${pageUrl()}`;
+    const s = w.share;
+    const place = [w.venueName, w.city].filter(Boolean).join(', ');
+    const when = [w.dateText && `*${w.dateText}*`, place].filter(Boolean).join('\n');
+    const text = [
+      `🪔 *${s.greeting}* 🪔`,
+      s.intro,
+      when,
+      s.festivitiesStart && `The festivities commence on *${s.festivitiesStart}* and continue through the wedding day.`,
+      `${s.linkLine}\n${pageUrl()}`,
+      s.closing,
+      s.signoff && `🌷${s.signoff}🌷`,
+    ]
+      .filter(Boolean)
+      .join('\n\n');
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 

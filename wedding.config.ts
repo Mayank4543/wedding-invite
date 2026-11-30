@@ -76,6 +76,16 @@ export const wedding = {
   hashtag: '#DeeptiWedsSudhanshu',
   /** Public link of the deployed site, used in the WhatsApp share text. '' = use the current page address */
   siteUrl: '',
+  /** WhatsApp share message. Lines for date, venue and festivities appear only when those values are filled in. */
+  share: {
+    greeting: 'Shri Ganeshay Namah',
+    intro: 'We are delighted to invite you to the wedding celebrations in our family.',
+    /** Day the functions begin, e.g. "19 November". '' leaves that line out. */
+    festivitiesStart: '',
+    linkLine: 'Our formal invitation, with every ceremony, timing and venue, may be viewed here:',
+    closing: 'We would be honoured by your presence.',
+    signoff: 'PADHARO SA',
+  },
 
   music: '/audio/song.m4a',
 
