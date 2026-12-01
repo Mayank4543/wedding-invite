@@ -99,9 +99,12 @@ export default function Details({ w, muted, hasAudio, onToggleSound, onReplay }:
   const mapQ = w.mapsQuery || where;
   const pageUrl = () => w.siteUrl || window.location.origin + window.location.pathname;
 
-  const rows = (Object.entries(w.ceremonies) as [CeremonyKey, Ceremony][]).filter(
-    ([k, c]) => c.enabled && (c.dateText || c.timeText || SCHEDULE_DEFAULT.includes(k)),
-  );
+  const enabled = (Object.entries(w.ceremonies) as [CeremonyKey, Ceremony][]).filter(([, c]) => c.enabled);
+  const dated = enabled.filter(([, c]) => c.dateText || c.timeText);
+  /* Once any ceremony has a date, the schedule lists only the dated ones, earliest first. */
+  const rows = dated.length
+    ? dated.map((r, i) => ({ r, i })).sort((a, b) => (a.r[1].iso || '9').localeCompare(b.r[1].iso || '9') || a.i - b.i).map((x) => x.r)
+    : enabled.filter(([k]) => SCHEDULE_DEFAULT.includes(k));
 
   const share = () => {
     const s = w.share;
@@ -289,6 +292,56 @@ export default function Details({ w, muted, hasAudio, onToggleSound, onReplay }:
               <img key={src} src={src} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} />
             ))}
           </div>
+        </Reveal>
+      )}
+
+      {w.card.show && (
+        <Reveal className="hcard">
+          <p className="hindi gold-text">॥ श्री गणेशाय नमः ॥</p>
+          <p className="hindi hcard-line">{w.card.opening}</p>
+          <div className="hcard-person">
+            <h3 className="hindi">{w.card.bride.name}</h3>
+            {w.card.bride.lines.map((l) => (
+              <p key={l} className="hindi">{l}</p>
+            ))}
+          </div>
+          <p className="hindi hcard-join">{w.card.joiner}</p>
+          <div className="hcard-person">
+            <h3 className="hindi">{w.card.groom.name}</h3>
+            {w.card.groom.lines.map((l) => (
+              <p key={l} className="hindi">{l}</p>
+            ))}
+          </div>
+          <h2 className="hindi hcard-title">{w.card.title}</h2>
+          <p className="hindi hcard-line">{w.card.request}</p>
+          <div className="hcard-prog">
+            {w.card.programme.map((e) => (
+              <div key={e.name}>
+                <h3 className="hindi">{e.name}</h3>
+                <p className="hindi">{e.when}</p>
+              </div>
+            ))}
+          </div>
+          <p className="hindi hcard-sub">–: {w.card.venueTitle} :–</p>
+          <p className="hindi hcard-venue">{w.card.venue}</p>
+          <p className="hindi hcard-sub">–: {w.card.kidsTitle} :–</p>
+          <p className="hindi hcard-line">{w.card.kidsVerse}</p>
+          <p className="hindi hcard-kids">{w.card.kids}</p>
+          <div className="hcard-two">
+            <div>
+              <h3 className="hindi">{w.card.hostsTitle}</h3>
+              {w.card.hosts.map((l) => (
+                <p key={l} className="hindi">{l}</p>
+              ))}
+            </div>
+            <div>
+              <h3 className="hindi">{w.card.invitersTitle}</h3>
+              {w.card.inviters.map((l) => (
+                <p key={l} className="hindi">{l}</p>
+              ))}
+            </div>
+          </div>
+          <p className="hindi hcard-note">{w.card.note}</p>
         </Reveal>
       )}
 

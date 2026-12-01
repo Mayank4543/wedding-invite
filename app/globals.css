@@ -297,6 +297,23 @@ h1, h2, h3, p { margin: 0; }
 .rsvp .btn-gold { margin-top: 6px; }
 .sent { font-family: var(--display); font-style: italic; font-size: 1.05rem; color: var(--gold-lt); text-align: center; }
 .contacts { display: flex; flex-direction: column; margin-top: 8px; }
+.hcard { margin: 0 14px; padding: 34px 18px; border: 1px solid #e6b84f88; outline: 1px solid #e6b84f44; outline-offset: -7px; border-radius: 6px; background: #00000026; gap: 10px; }
+.hcard::before { display: none; }
+.hcard p { font-size: 1rem; line-height: 1.75; color: #f1dcae; }
+.hcard h3 { font-weight: 400; font-size: 1.5rem; color: var(--gold-lt); line-height: 1.4; }
+.hcard-person p { font-size: .95rem; }
+.hcard-join { display: inline-block; padding: 2px 22px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold) !important; font-size: 1.2rem !important; }
+.hcard-title { font-weight: 400; font-size: 2.3rem; line-height: 1.4; margin-top: 6px; background: linear-gradient(180deg, #fff6d0, #ebbb52 70%, #c9952f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hcard-line { max-width: 32ch; text-wrap: balance; }
+.hcard-prog { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 8px 0; }
+.hcard-prog > div { padding: 10px 8px; border-top: 1px solid #e6b84f55; border-bottom: 1px solid #e6b84f55; }
+.hcard-sub { color: var(--gold) !important; margin-top: 10px; }
+.hcard-venue { font-size: 1.35rem !important; color: var(--gold-lt) !important; line-height: 1.5 !important; text-wrap: balance; }
+.hcard-kids { color: var(--gold-lt) !important; font-size: 1.1rem !important; text-wrap: balance; }
+.hcard-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 12px; align-items: start; }
+.hcard-two h3 { font-size: 1.15rem; color: var(--gold); }
+.hcard-two p { font-size: .95rem; }
+.hcard-note { font-size: .86rem !important; opacity: .85; margin-top: 8px; }
 .closing-diya { width: 110px; height: 84px; overflow: visible; }
 
 @media (max-height: 640px) {

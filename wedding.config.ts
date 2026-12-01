@@ -51,20 +51,20 @@ export const wedding = {
   groomFamily: 'Bhadoriya',
 
   /** Main wedding day. dateText e.g. "Friday, 11 December 2026" */
-  dateText: '',
+  dateText: 'Friday, 11 December 2026',
   /** e.g. "2026-12-11T19:00:00". Drives the countdown and the calendar button */
-  dateIso: '',
+  dateIso: '2026-12-11T19:00:00',
 
-  venueName: '',
-  venueAddress: '',
-  city: '',
+  venueName: 'Siddhi Vinayak Marriage Home',
+  venueAddress: 'Devi Road',
+  city: 'Mainpuri',
   /** Text searched in Google Maps for "Get directions", e.g. "Hotel Name, City" */
-  mapsQuery: '',
+  mapsQuery: 'Siddhi Vinayak Marriage Home, Devi Road, Mainpuri',
 
-  brideParents: '',
-  groomParents: '',
-  brideGrandparents: '',
-  groomGrandparents: '',
+  brideParents: 'Smt. Shashilata & Shri Shailendra Singh Rathore',
+  groomParents: 'Smt. Rekha Bhadoriya & Late Shri Kishorpal Singh Bhadoriya',
+  brideGrandparents: 'Late Smt. Sarla Devi & Shri Rajbahadur Singh Rathore',
+  groomGrandparents: 'Late Smt. Pushpa Devi & Late Shri Rampal Singh Bhadoriya',
   /** Whose grandparents are in photos.grandparents: 'bride' | 'groom' | '' */
   grandparentsPhotoOf: '' as 'bride' | 'groom' | '',
 
@@ -85,6 +85,47 @@ export const wedding = {
     linkLine: 'Our formal invitation, with every ceremony, timing and venue, may be viewed here:',
     closing: 'We would be honoured by your presence.',
     signoff: 'PADHARO SA',
+  },
+
+  /** Text of the printed invitation card, shown in Hindi on the details page. Set show:false to hide it. */
+  card: {
+    show: true,
+    title: 'मंगल परिणय',
+    opening: 'परमपिता परमेश्वर की असीम अनुकम्पा से हमारी सुपुत्री',
+    bride: {
+      name: 'सौ० कां० दीप्ती राठौर',
+      lines: [
+        'सुपौत्री :– स्व० श्रीमती सरला देवी एवं श्री राजबहादुर सिंह राठौर',
+        'सुपुत्री :– श्रीमती शशीलता एवं श्री शैलेन्द्र सिंह राठौर',
+        'निवासी :– उत्तरी छपट्टी, मैनपुरी (उ०प्र०)',
+      ],
+    },
+    joiner: 'संग',
+    groom: {
+      name: 'चि० सुधान्सु',
+      lines: [
+        'सुपौत्र :– स्व० श्रीमती पुष्पा देवी एवं स्व० श्री रामपाल सिंह भदौरिया',
+        'सुपुत्र :– श्रीमती रेखा भदौरिया एवं स्व० श्री किशोरपाल सिंह भदौरिया',
+        'निवासी :– ग्राम पई, पो० चित्राहाट, जिला– आगरा (उ०प्र०)',
+      ],
+    },
+    request: 'की पावन बेला पर पधारकर वर–कन्या को शुभाशीर्वाद प्रदान कर हमें अनुग्रहीत करें।',
+    programme: [
+      { name: 'प्रीतिभोज', when: 'शुक्रवार, 11 दिसम्बर 2026 · सायं 5 बजे' },
+      { name: 'बारात आगमन', when: 'शुक्रवार, 11 दिसम्बर 2026 · सायं 7 बजे' },
+      { name: 'सजल नयन', when: 'शनिवार, 12 दिसम्बर 2026 · प्रातः बेला' },
+    ],
+    venueTitle: 'कार्यस्थल',
+    venue: 'सिद्धि विनायक मैरिज होम, देवी रोड, मैनपुरी',
+    kidsTitle: 'बाल आकांक्षा',
+    kidsVerse:
+      'हे प्रिय डाली के कबूतर सन्देश मेरा पहुँचा देना, सोते हो तो जगा देना, रूठे हो तो मना लेना, अगर ये पूछे किसकी शादी है तो मेरी मौसी/बुआ का नाम बता देना......',
+    kids: 'अभय, कृषव, शिवांश, अयांश, शिवांग, अनायका',
+    hostsTitle: 'दर्शनाभिलाषी',
+    hosts: ['अंशुल, अंकुर, विशाल', 'मयंक राठौर', 'एवं समस्त राठौर परिवार'],
+    invitersTitle: 'विनीत',
+    inviters: ['उमेश सिंह राठौर (एडवोकेट)', 'दिनेश सिंह राठौर'],
+    note: 'कृपया इसी कार्ड को ही व्यक्तिगत बुलावे की मान्यता प्रदान करें।',
   },
 
   music: '/audio/song.m4a',
@@ -135,7 +176,7 @@ export const wedding = {
   /** Set enabled:false on any ceremony your family does not hold. */
   ceremonies: {
     ganesh: ceremony('Ganesh Sthapana'),
-    baraat: ceremony('Baraat'),
+    baraat: { ...ceremony('Baraat Aagman'), dateText: 'Friday, 11 December 2026', timeText: '7:00 PM', iso: '2026-12-11T19:00:00' },
     mehendi: ceremony('Mehendi'),
     sangeet: ceremony('Sangeet'),
     haldi: ceremony('Haldi'),
@@ -145,8 +186,8 @@ export const wedding = {
     varmala: ceremony('Varmala'),
     phere: ceremony('Saat Phere'),
     sindoor: ceremony('Sindoor & Mangalsutra'),
-    celebration: ceremony('Reception & Blessings'),
-    bidai: ceremony('Bidai'),
+    celebration: { ...ceremony('Pritibhoj'), dateText: 'Friday, 11 December 2026', timeText: '5:00 PM', iso: '2026-12-11T17:00:00' },
+    bidai: { ...ceremony('Bidai (Sajal Nayan)'), dateText: 'Saturday, 12 December 2026', timeText: 'Morning', iso: '' },
   } as Record<CeremonyKey, Ceremony>,
 };
 
