@@ -194,6 +194,14 @@ export default function Details({ w, muted, hasAudio, onToggleSound, onReplay }:
       <Reveal>
         <p className="kicker">With the blessings of our elders</p>
         <h2 className="h2">Our families</h2>
+        <ArchPhoto
+          src={w.photos.grandparents}
+          label={(w.grandparentsPhotoOf === 'bride' ? w.brideGrandparents : w.grandparentsPhotoOf === 'groom' ? w.groomGrandparents : '') || 'Our grandparents'}
+          className="wide group natural"
+        />
+        <ArchPhoto src={w.photos.couple} label={`${w.bride} & ${w.groom}`} className="wide natural" />
+        <ArchPhoto src={w.photos.parents} label="Our parents" className="wide group natural" />
+        <ArchPhoto src={w.photos.coupleGroup} label="With our family" className="wide group land natural" />
         <ArchPhoto src={w.photos.blessing} label="Blessings of our elders" className="wide natural" />
         <div className="fam-cards">
           {family(w.brideFamily, w.brideParents, w.brideGrandparents)}
@@ -203,14 +211,17 @@ export default function Details({ w, muted, hasAudio, onToggleSound, onReplay }:
 
       <Reveal>
         <p className="kicker">The bride &amp; the groom</p>
-        {w.photos.couple ? (
-          <ArchPhoto src={w.photos.couple} label="" className="wide natural" />
-        ) : (
+        {!w.photos.couple && (
           <div className="couple-row">
             <ArchPhoto src={w.photos.bride} label={w.brideFull} />
             <ArchPhoto src={w.photos.groom} label={w.groomFull} />
           </div>
         )}
+        <h2 className="names">
+          <span>{w.bride}</span>
+          <i>weds</i>
+          <span>{w.groom}</span>
+        </h2>
         <p className="hash">{w.hashtag}</p>
       </Reveal>
 

@@ -95,10 +95,23 @@ export const wedding = {
     /** One photo of the couple together. When set, it replaces the two separate bride/groom photos. */
     couple: '/photos/couple.jpg',
     grandparents: '/photos/grandparents.jpg',
-    /** A blessing moment (elders blessing the couple). Shown in the family section. */
+    /** Both families together with the couple. Main photo of the family section. */
+    parents: '/photos/parents.jpg',
+    /** The couple with close family (brothers, sisters and their spouses). Shown between the parents photo and the couple photo. */
+    coupleGroup: '/photos/couple-group.jpg',
+    /** A blessing moment (elders blessing the couple). Fills the "celebration" scene in the film and sits under the parents photo on the details page. */
     blessing: '/photos/blessing.jpg',
     /** A real Baraat photo. When set, it replaces the illustrated Baraat scene in the film. */
     baraat: '/photos/baraat.jpg',
+    /** A real photo for the bride's entry scene. When set, it replaces the illustrated scene. */
+    brideEntry: '/photos/bride-entry.jpg',
+    /** Real photos for these film scenes. When set, each replaces its illustrated scene; the captions stay the same. */
+    haldi: '/photos/haldi.jpg',
+    varmala: '/photos/varmala.jpg',
+    groomEntry: '/photos/groom-entry.jpg',
+    phere: '/photos/phere.jpg',
+    sindoor: '/photos/sindoor.jpg',
+    bidai: '/photos/bidai.jpg',
     /** A real Mehendi photo. When set, it replaces the illustrated Mehendi scene in the film. */
     mehndi: '/photos/mehndi.jpg',
     /** Extra photos for the gallery, e.g. ['/photos/g1.jpg', '/photos/g2.jpg'] */

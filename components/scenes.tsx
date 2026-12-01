@@ -149,15 +149,42 @@ function FamilyBody(w: Wedding) {
   );
   return (
     <div className="family">
-      <p className="kicker">With the blessings of our elders</p>
-      <p className="hindi">बड़ों के आशीर्वाद से</p>
-      <ArchPhoto src={w.photos.blessing} label="Blessings of our elders" className="wide rise natural" />
+      <p className="kicker">With the blessings of our parents</p>
+      <p className="hindi">माता-पिता के आशीर्वाद से</p>
+      {w.photos.parents ? (
+        <ArchPhoto src={w.photos.parents} label="" className="wide group rise natural" />
+      ) : (
+        <ArchPhoto src={w.photos.blessing} label="Blessings of our elders" className="wide rise natural" />
+      )}
       <div className="fam-grid">
         {side(`${w.brideFamily} Parivar`, w.brideParents, w.grandparentsPhotoOf === 'bride' ? '' : w.brideGrandparents)}
         <span className="fam-amp">&amp;</span>
         {side(`${w.groomFamily} Parivar`, w.groomParents, w.grandparentsPhotoOf === 'groom' ? '' : w.groomGrandparents)}
       </div>
       <p className="fam-line">Two families, joined in joy, request the honour of your presence.</p>
+    </div>
+  );
+}
+
+function GrandBody(w: Wedding) {
+  const of = w.grandparentsPhotoOf === 'bride' ? w.brideGrandparents : w.grandparentsPhotoOf === 'groom' ? w.groomGrandparents : '';
+  return (
+    <div className="family">
+      <p className="kicker">With the blessings of our grandparents</p>
+      <p className="hindi">बड़ों के आशीर्वाद से</p>
+      <ArchPhoto src={w.photos.grandparents} label={of} className="wide group rise natural" />
+      <p className="fam-line">Their love is the root of our family, and their blessings come first.</p>
+    </div>
+  );
+}
+
+function GroupBody(w: Wedding) {
+  return (
+    <div className="family">
+      <p className="kicker">Surrounded by family</p>
+      <p className="hindi">अपनों के साथ</p>
+      <ArchPhoto src={w.photos.coupleGroup} label="" className="wide group land rise natural" />
+      <p className="fam-line">The ones who have stood beside us through every season, and stand beside us now.</p>
     </div>
   );
 }
@@ -274,6 +301,24 @@ const ALL: Scene[] = [
     body: InviteBody,
   },
   {
+    id: 'grandparents',
+    intro: true,
+    seconds: 8,
+    bg: 'bg-velvet',
+    cam: 'cam-still',
+    fx: 'gold',
+    art: () => (
+      <Svg>
+        <Mandala cx={200} cy={250} r={190} o={0.18} />
+        <Toran x1={-10} x2={410} y={18} n={5} sag={16} />
+        <Strings xs={[20, 40, 360, 380]} y={30} len={110} />
+        <Diya x={60} y={660} s={1.300} />
+        <Diya x={340} y={660} s={1.300} d={0.5} />
+      </Svg>
+    ),
+    body: GrandBody,
+  },
+  {
     id: 'family',
     intro: true,
     seconds: 10,
@@ -290,6 +335,24 @@ const ALL: Scene[] = [
       </Svg>
     ),
     body: FamilyBody,
+  },
+  {
+    id: 'coupleGroup',
+    intro: true,
+    seconds: 8,
+    bg: 'bg-rose',
+    cam: 'cam-still',
+    fx: 'gold',
+    art: () => (
+      <Svg>
+        <Mandala cx={200} cy={250} r={190} o={0.18} />
+        <Toran x1={-10} x2={410} y={18} n={5} sag={16} c={['#fff', '#c8102e', '#f39a1e']} />
+        <Strings xs={[20, 40, 360, 380]} y={30} len={110} />
+        <Diya x={60} y={660} s={1.300} />
+        <Diya x={340} y={660} s={1.300} d={0.5} />
+      </Svg>
+    ),
+    body: GroupBody,
   },
   {
     id: 'couple',
@@ -436,7 +499,9 @@ const ALL: Scene[] = [
     hindi: 'हल्दी',
     title: 'Haldi',
     lines: ['Turmeric, marigolds and laughter. The first glow of the wedding, given by the hands that love them most.'],
-    art: () => (
+    art: (w) => w.photos.haldi ? (
+      <PhotoScene src={w.photos.haldi} alt="Haldi" />
+    ) : (
       <Svg>
         <Rays cy={140} o={0.55} />
         <Haveli wall="#f4b92c" arch="#fbe08a" trim="#c8102e" floor="#fff0c2" />
@@ -549,8 +614,10 @@ const ALL: Scene[] = [
     kicker: 'Under a canopy of flowers',
     hindi: 'दुल्हन का आगमन',
     title: "The bride's entry",
-    lines: ['Her brothers hold the phoolon ki chadar. Every eye turns, and the groom forgets to breathe.'],
-    art: () => (
+    lines: ['She walks in with her dearest beside her. Every eye turns, and the groom forgets to breathe.'],
+    art: (w) => w.photos.brideEntry ? (
+      <PhotoScene src={w.photos.brideEntry} alt="The bride's entry" whole />
+    ) : (
       <Svg>
         <NightHaveli />
         <g transform="translate(200 160) scale(.5) translate(-200 0)" opacity=".9">
@@ -586,7 +653,9 @@ const ALL: Scene[] = [
     hindi: 'दूल्हे का आगमन',
     title: "The groom's entry",
     lines: ['In a sherwani and safa, with his family beside him, Sudhanshu takes his place.'],
-    art: () => (
+    art: (w) => w.photos.groomEntry ? (
+      <PhotoScene src={w.photos.groomEntry} alt="The groom's entry" />
+    ) : (
       <Svg>
         <NightHaveli />
         <Mandap />
@@ -615,7 +684,9 @@ const ALL: Scene[] = [
     hindi: 'वरमाला',
     title: 'Varmala',
     lines: ['A garland for him, a garland for her, and a cheer loud enough to shake the flowers loose.'],
-    art: () => (
+    art: (w) => w.photos.varmala ? (
+      <PhotoScene src={w.photos.varmala} alt="Varmala" />
+    ) : (
       <Svg>
         <NightHaveli />
         <Mandap fire={false} />
@@ -662,7 +733,9 @@ const ALL: Scene[] = [
       'Health and companionship',
       'Lifelong friendship and loyalty',
     ],
-    art: () => (
+    art: (w) => w.photos.phere ? (
+      <PhotoScene src={w.photos.phere} alt="Saat Phere" />
+    ) : (
       <Svg>
         <NightHaveli />
         <Mandap fire={false} />
@@ -704,7 +777,9 @@ const ALL: Scene[] = [
     hindi: 'सिंदूर और मंगलसूत्र',
     title: 'Sindoor & Mangalsutra',
     lines: ['A pinch of sindoor, a thread of black and gold. In one quiet moment, two lives become one.'],
-    art: () => (
+    art: (w) => w.photos.sindoor ? (
+      <PhotoScene src={w.photos.sindoor} alt="Sindoor and Mangalsutra" />
+    ) : (
       <Svg>
         <Rays cy={260} o={0.5} />
         <Mandala cx={200} cy={250} r={200} o={0.3} />
@@ -739,7 +814,9 @@ const ALL: Scene[] = [
     hindi: 'आशीर्वाद',
     title: 'The celebration',
     lines: ['Elders bless, cousins crowd the frame, and the photographer asks for just one more.'],
-    art: () => (
+    art: (w) => w.photos.blessing ? (
+      <PhotoScene src={w.photos.blessing} alt="Blessings of our elders" />
+    ) : (
       <Svg>
         <NightHaveli />
         <rect x="96" y="210" width="208" height="270" rx="104" fill="#7a1650" opacity=".85" />
@@ -781,7 +858,9 @@ const ALL: Scene[] = [
     kicker: 'A tender farewell',
     hindi: 'विदाई',
     title: 'Bidai',
-    art: () => (
+    art: (w) => w.photos.bidai ? (
+      <PhotoScene src={w.photos.bidai} alt="Bidai" whole />
+    ) : (
       <Svg>
         <Haveli wall="#4a2540" arch="#f0b98a" trim="#e6b84f" floor="#5a3048" />
         <rect x="-40" y="150" width="480" height="330" fill="#4a2540" opacity=".3" />
@@ -880,6 +959,11 @@ const ALL: Scene[] = [
   },
 ];
 
+/** Order of the opening photo scenes. Change this list to reorder them. */
+const INTRO_ORDER = ['doors', 'ganesh', 'invite', 'grandparents', 'couple', 'family', 'coupleGroup'];
+
 export function buildScenes(w: Wedding): Scene[] {
-  return ALL.filter((s) => !s.ceremony || w.ceremonies[s.ceremony]?.enabled);
+  const list = ALL.filter((s) => (!s.ceremony || w.ceremonies[s.ceremony]?.enabled) && (s.id !== 'grandparents' || Boolean(w.photos.grandparents)) && (s.id !== 'coupleGroup' || Boolean(w.photos.coupleGroup)));
+  const rank = (s: Scene) => (INTRO_ORDER.includes(s.id) ? INTRO_ORDER.indexOf(s.id) : INTRO_ORDER.length);
+  return list.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i).map((x) => x.s);
 }

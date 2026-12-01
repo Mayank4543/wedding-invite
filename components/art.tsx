@@ -619,12 +619,14 @@ export function ArchPhoto({ src, label, className = '' }: { src: string; label: 
   );
 }
 
-/** A real photo filling the whole scene, with a slow Ken Burns drift. Caller checks the image exists. */
-export function PhotoScene({ src, alt = '', children }: { src: string; alt?: string; children?: ReactNode }) {
+/** A real photo filling the whole scene, with a slow Ken Burns drift. `whole` shows a wide or square photo uncropped over a blurred copy of itself. Caller checks the image exists. */
+export function PhotoScene({ src, alt = '', whole = false, children }: { src: string; alt?: string; whole?: boolean; children?: ReactNode }) {
   return (
-    <div className="photo-scene">
+    <div className={`photo-scene ${whole ? 'whole' : ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} />
+      {whole && <img className="photo-blur" src={src} alt="" aria-hidden="true" />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="photo-main" src={src} alt={alt} />
       {children}
     </div>
   );
